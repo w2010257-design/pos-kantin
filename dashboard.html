@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kasir • Kantin Sehat POS</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 10.5h15" />
+            <path d="M5.5 10.5a6.5 6.5 0 0 0 13 0" />
+            <path d="M12 3.5v3" />
+            <path d="M8.5 18h7" />
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <strong>Kantin Sehat</strong>
+          <span>Point of Sale</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu utama">
+        <button class="nav-item is-active" type="button" data-view="kasir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.4a2 2 0 0 0 2-1.6L21 8H7" />
+            <circle cx="10.5" cy="20" r="1.2" />
+            <circle cx="18" cy="20" r="1.2" />
+          </svg>
+          <span>Kasir</span>
+        </button>
+        <button class="nav-item" type="button" data-view="riwayat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v16.5L15.5 18 12 20.5 8.5 18 5 20.5V5.5" />
+            <path d="M9 8h6M9 12h6" />
+          </svg>
+          <span>Riwayat</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-tip">
+        <strong>Tips cepat</strong>
+        <p>Klik menu untuk menambah ke pesanan. Tekan Enter di kolom uang untuk membayar.</p>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <span class="avatar" id="user-initial">K</span>
+          <div class="user-meta">
+            <strong id="user-name">Kasir</strong>
+            <span>Kasir aktif</span>
+          </div>
+        </div>
+        <button class="logout-btn" id="logout-btn" type="button" title="Keluar" aria-label="Keluar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+            <path d="M10 8l-4 4 4 4" />
+            <path d="M6 12h9" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="topbar-title">
+          <p class="eyebrow" id="today-label">Hari ini</p>
+          <h1 id="view-title">Kasir</h1>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span>Transaksi hari ini</span>
+            <strong id="stat-count">0</strong>
+          </div>
+          <div class="stat">
+            <span>Pendapatan hari ini</span>
+            <strong id="stat-revenue">Rp0</strong>
+          </div>
+          <div class="stat">
+            <span>Item terjual</span>
+            <strong id="stat-items">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="view pos-view" id="view-kasir">
+        <div class="catalog">
+          <div class="catalog-tools">
+            <div class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <input id="search-input" type="search" placeholder="Cari menu, mis. nasi goreng..." autocomplete="off" />
+            </div>
+            <div class="chips" id="category-chips"></div>
+          </div>
+
+          <div class="product-grid" id="product-grid"></div>
+          <p class="empty-state" id="product-empty" hidden>Menu tidak ditemukan. Coba kata kunci lain.</p>
+        </div>
+
+        <aside class="cart">
+          <div class="cart-head">
+            <div>
+              <h2>Pesanan</h2>
+              <p id="cart-count">0 item</p>
+            </div>
+            <button class="ghost-btn" type="button" id="clear-cart">Kosongkan</button>
+          </div>
+
+          <div class="cart-list" id="cart-list"></div>
+
+          <div class="cart-foot">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong id="cart-subtotal">Rp0</strong>
+            </div>
+            <label class="summary-row discount-row">
+              <span>Diskon (Rp)</span>
+              <input id="discount-input" type="number" min="0" step="500" value="0" inputmode="numeric" />
+            </label>
+            <div class="summary-row total-row">
+              <span>Total</span>
+              <strong id="cart-total">Rp0</strong>
+            </div>
+
+            <label class="cash-field">
+              <span>Uang diterima</span>
+              <input id="cash-input" type="number" min="0" step="500" placeholder="0" inputmode="numeric" />
+            </label>
+            <div class="quick-cash" id="quick-cash">
+              <button type="button" data-cash="exact">Uang pas</button>
+              <button type="button" data-cash="20000">Rp20.000</button>
+              <button type="button" data-cash="50000">Rp50.000</button>
+              <button type="button" data-cash="100000">Rp100.000</button>
+            </div>
+
+            <div class="change-row">
+              <span>Kembalian</span>
+              <strong id="cart-change">Rp0</strong>
+            </div>
+
+            <button class="pay-btn" type="button" id="pay-btn" disabled>Bayar sekarang</button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="view history-view" id="view-riwayat" hidden>
+        <div class="history-card">
+          <div class="history-head">
+            <div>
+              <h2>Riwayat transaksi</h2>
+              <p>Semua pembayaran tersimpan otomatis di perangkat ini.</p>
+            </div>
+            <button class="ghost-btn" type="button" id="refresh-sales">Muat ulang</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No. struk</th>
+                  <th>Waktu</th>
+                  <th>Kasir</th>
+                  <th class="numeric">Item</th>
+                  <th class="numeric">Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="history-body"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="history-empty" hidden>Belum ada transaksi. Mulai dari halaman Kasir.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="receipt-modal" hidden>
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Struk pembayaran">
+      <div class="receipt-paper" id="receipt-paper"></div>
+      <div class="receipt-actions">
+        <button class="ghost-btn" type="button" data-close="true">Tutup</button>
+        <button class="primary-btn" type="button" id="print-receipt">Cetak struk</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

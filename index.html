@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Masuk • Kantin Sehat POS</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand-top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 10.5h15" />
+            <path d="M5.5 10.5a6.5 6.5 0 0 0 13 0" />
+            <path d="M12 3.5v3" />
+            <path d="M8.5 18h7" />
+          </svg>
+        </span>
+        <div class="brand-name">Kantin Sehat<span>Point of Sale</span></div>
+      </div>
+
+      <div class="brand-copy">
+        <p class="brand-eyebrow">Sistem kasir kantin</p>
+        <h1>Catat pesanan, hitung total, cetak struk — dalam hitungan detik.</h1>
+        <p class="brand-desc">Satu aplikasi untuk mengelola transaksi harian kantin Anda. Cepat dipakai, mudah dipelajari, dan rapi untuk laporan.</p>
+        <ul class="brand-points">
+          <li><span class="tick">✓</span> Kasir cepat dengan pencarian menu</li>
+          <li><span class="tick">✓</span> Kembalian terhitung otomatis</li>
+          <li><span class="tick">✓</span> Riwayat transaksi &amp; struk siap cetak</li>
+        </ul>
+      </div>
+
+      <div class="brand-foot">
+        <div class="brand-stat"><strong>1.200+</strong><span>Transaksi / bulan</span></div>
+        <div class="brand-stat"><strong>±3 detik</strong><span>Rata-rata checkout</span></div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <header class="auth-head">
+          <h2 id="auth-title">Selamat datang kembali 👋</h2>
+          <p id="auth-subtitle">Masuk untuk mulai melayani pesanan hari ini.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Pilih mode">
+          <button class="tab is-active" type="button" data-mode="login" role="tab" aria-selected="true">Masuk</button>
+          <button class="tab" type="button" data-mode="register" role="tab" aria-selected="false">Buat akun</button>
+        </div>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <label class="field">
+            <span>Username</span>
+            <input name="username" type="text" autocomplete="username" placeholder="mis. kasir" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="field-control">
+              <input name="password" type="password" autocomplete="current-password" placeholder="••••••" required />
+              <button type="button" class="reveal" data-reveal>Lihat</button>
+            </div>
+          </label>
+          <button class="submit-btn" type="submit">Masuk ke dashboard</button>
+          <p class="helper">Belum punya akun? <button type="button" class="link-btn" data-mode="register">Buat akun sekarang</button></p>
+        </form>
+
+        <form class="auth-form" id="register-form" hidden novalidate>
+          <label class="field">
+            <span>Nama lengkap</span>
+            <input name="name" type="text" autocomplete="name" placeholder="mis. Siti Rahma" required />
+          </label>
+          <label class="field">
+            <span>Username</span>
+            <input name="username" type="text" autocomplete="username" placeholder="huruf kecil, tanpa spasi" required />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Password</span>
+              <div class="field-control">
+                <input name="password" type="password" autocomplete="new-password" placeholder="min. 6 karakter" required />
+                <button type="button" class="reveal" data-reveal>Lihat</button>
+              </div>
+            </label>
+            <label class="field">
+              <span>Ulangi password</span>
+              <input name="confirm" type="password" autocomplete="new-password" placeholder="ulangi password" required />
+            </label>
+          </div>
+          <button class="submit-btn" type="submit">Buat akun &amp; mulai</button>
+          <p class="helper">Sudah punya akun? <button type="button" class="link-btn" data-mode="login">Masuk di sini</button></p>
+        </form>
+
+        <p class="form-message" id="form-message" role="alert" hidden></p>
+
+        <div class="demo-box">
+          <span>Coba akun demo</span>
+          <strong>kasir / kasir123</strong>
+        </div>
+      </div>
+      <p class="auth-legal">© 2026 Kantin Sehat POS • Dibuat untuk kantin sekolah &amp; kantor</p>
+    </section>
+  </main>
+  <script src="store.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
